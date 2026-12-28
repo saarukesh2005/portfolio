@@ -132,15 +132,16 @@ export function NowPlayingCard() {
       target="_blank"
       rel="noreferrer noopener"
       aria-label={`Now playing: ${nowPlaying.title} — ${nowPlaying.artist}. Opens in Spotify.`}
-      className="relative mb-2.5 flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/10 bg-white/8 p-2.5 no-underline transition-colors hover:bg-white/14"
+      className="liquid-glass relative flex items-center gap-2.5 overflow-hidden rounded-[24px] border border-[var(--glass-stroke)] p-3 no-underline shadow-xl"
+      style={{ background: "var(--glass-panel)" }}
     >
       <Artwork size={38} />
       <span className="min-w-0 flex-1 leading-tight">
-        <span className="mb-[3px] block text-[9.5px] font-semibold uppercase tracking-wider text-white/40">
+        <span className="mb-[3px] block text-[11px] text-[var(--text-mid)]">
           Now playing
         </span>
-        <Marquee text={nowPlaying.title} className="text-[12px] font-semibold text-white" />
-        <span className="mt-[1px] block truncate text-[10.5px] text-white/55">{nowPlaying.artist}</span>
+        <Marquee text={nowPlaying.title} className="text-[12.5px] font-semibold text-[var(--text-hi)]" />
+        <span className="mt-[1px] block truncate text-[11px] text-[var(--text-mid)]">{nowPlaying.artist}</span>
       </span>
       <Equaliser />
       <ProgressLine className="absolute inset-x-0 bottom-0 h-[2px]" />

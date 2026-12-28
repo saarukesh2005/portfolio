@@ -16,15 +16,17 @@ function Tile({
     <div
       className={`relative grid h-full w-full place-items-center overflow-hidden ${className}`}
       style={{
-        borderRadius: "23%",
+        borderRadius: "25%",
         backgroundImage: `linear-gradient(160deg, ${from} 0%, ${to} 100%)`,
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.25), 0 6px 14px rgba(0,0,0,.35)",
+        /* macOS 27 icons: a brighter highlight on top, darker edges below */
+        boxShadow:
+          "inset 0 1.5px 1px rgba(255,255,255,.6), inset 0 0 0 .75px rgba(255,255,255,.22), inset 0 -2px 3px rgba(0,0,0,.3), 0 5px 12px rgba(0,0,0,.35)",
       }}
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 opacity-40"
-        style={{ background: "linear-gradient(180deg, rgba(255,255,255,.55), transparent)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(120% 70% at 50% -8%, rgba(255,255,255,.34), transparent 70%)" }}
       />
       {children}
     </div>
@@ -190,14 +192,17 @@ export function SettingsIcon() {
 }
 
 export function CalendarIcon() {
+  /* today, as on a real Mac. Blank on the server, which has no local date;
+     icons only render once the desktop has booted in the browser. */
+  const now = typeof window === "undefined" ? null : new Date();
   return (
     <Tile from="#fdfdfd" to="#dfe2e8">
       <div className="relative flex h-[78%] w-[72%] flex-col overflow-hidden rounded-[14%]">
         <div className="flex h-[30%] items-center justify-center bg-[#e5453b] text-[26%] font-semibold leading-none text-white">
-          <span style={{ fontSize: "min(2.1vw, 9px)" }}>JUN</span>
+          <span style={{ fontSize: "min(2.1vw, 9px)" }}>{now?.toLocaleDateString("en", { month: "short" }).toUpperCase()}</span>
         </div>
         <div className="flex flex-1 items-center justify-center bg-white font-semibold leading-none text-[#1b1d22]">
-          <span style={{ fontSize: "min(5vw, 22px)" }}>26</span>
+          <span style={{ fontSize: "min(5vw, 22px)" }}>{now?.getDate()}</span>
         </div>
       </div>
     </Tile>

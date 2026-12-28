@@ -186,14 +186,20 @@ function EmptyHint() {
         </p>
 
         {/* A visitor who does not explore sees nothing but a wallpaper and
-            leaves. Point them at the strongest thing here, by name, rather
-            than hoping they go looking for it. */}
+            leaves. Recruiters come for the résumé, so that is first; the
+            strongest working tool is second. */}
         <div className="mt-6 flex flex-col items-center gap-3">
           <button
-            onClick={() => openApp("analyser", { size: { w: 960, h: 680 } })}
-            className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            onClick={() => openApp("resume", { size: { w: 780, h: 640 } })}
+            className="rounded-full bg-[var(--accent)] px-6 py-3 text-[13.5px] font-medium text-white shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
-            Open Ratio Analyser — drop in a balance sheet →
+            View résumé
+          </button>
+          <button
+            onClick={() => openApp("analyser", { size: { w: 960, h: 680 } })}
+            className="rounded-full border border-white/25 bg-black/30 px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-black/45"
+          >
+            Try the Ratio Analyser
           </button>
           <button
             onClick={() => setSpotlight(true)}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#3b1606"/><stop offset=".5" stop-color="#7a330b"/><stop offset="1" stop-color="#a84f0f"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f3f0c"/><stop offset="1" stop-color="#c8660f"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#6b2a08"/><stop offset=".6" stop-color="#d9791a"/><stop offset="1" stop-color="#f4ab35"/></linearGradient>
+    <linearGradient id="c" x1="0" y1=".2" x2="1" y2="1"><stop offset="0" stop-color="#a24a0d"/><stop offset=".55" stop-color="#efa02b"/><stop offset="1" stop-color="#ffd277"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a2107"/><stop offset="1" stop-color="#b3560f"/></linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-14" stdDeviation="26" flood-color="#2a0d02" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g filter="url(#soft)"><path fill="url(#a)" d="M-50 470C260 250 520 300 800 480S1330 700 1650 330V1050H-50Z" opacity=".55"/></g>
+  <g filter="url(#soft)"><path fill="url(#b)" d="M-50 800C240 840 470 700 760 690S1330 760 1650 520V1050H-50Z"/></g>
+  <g filter="url(#soft)"><path fill="url(#c)" d="M-50 960C330 990 620 830 930 830S1420 860 1650 700V1050H-50Z"/></g>
+  <g filter="url(#soft)"><path fill="url(#d)" d="M-50 760C120 830 260 990 520 1050H-50Z"/></g>
+</svg>

@@ -9,7 +9,7 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
     title: "System",
     rows: [
       ["⌘ K", "Spotlight search"],
-      ["F4", "Launchpad"],
+      ["F4", "Apps"],
       ["F3", "Mission Control"],
       ["⌘ /", "This list"],
       ["Esc", "Dismiss any overlay"],

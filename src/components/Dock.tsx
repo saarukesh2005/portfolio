@@ -29,7 +29,7 @@ export default function Dock() {
 
   /* A phone shows no desktop icons and drops the link shortcuts, so most of
      the site sits behind one button. Count what is hidden and put the number
-     on it — "Launchpad" alone tells a non-Mac visitor nothing. */
+     on it — the icon alone tells a non-Mac visitor nothing. */
   const onPhoneDock = pinned.filter((a) => !a.href && !a.secondaryDock).length;
   const behindLaunchpad = APPS.length - onPhoneDock;
 
@@ -38,16 +38,16 @@ export default function Dock() {
       <motion.div
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className={`pointer-events-auto flex max-w-[calc(100vw-16px)] items-end gap-1.5 overflow-x-auto rounded-[20px] border border-white/14 px-2.5 pt-1.5 ${
+        className={`pointer-events-auto flex max-w-[calc(100vw-16px)] items-end gap-1.5 overflow-x-auto rounded-[26px] border border-white/20 px-3 pt-1.5 ${
           labelled ? "pb-2.5" : "pb-1.5"
         }`}
         style={{
-          background: "rgba(255,255,255,.2)",
+          background: "var(--glass-dock)",
           backdropFilter: "blur(30px) saturate(185%)",
           WebkitBackdropFilter: "blur(30px) saturate(185%)",
           /* top specular, darkened sides — the Golden Gate lighting */
           boxShadow:
-            "0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.26), inset 1px 0 0 rgba(0,0,0,.14), inset -1px 0 0 rgba(0,0,0,.14)",
+            "0 12px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08), inset 1px 0 0 rgba(0,0,0,.2), inset -1px 0 0 rgba(0,0,0,.2)",
         }}
       >
         {/* phones lose the desktop icons and the link shortcuts, so this is

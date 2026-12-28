@@ -68,7 +68,7 @@ export default function AnalyserApp() {
       <div className="flex h-full flex-col @[680px]:flex-row">
       {/* ── inputs ─────────────────────────────────────────────── */}
       <div
-        className="mac-scroll shrink-0 overflow-y-auto border-b border-[var(--glass-stroke)] p-4 @[680px]:w-[296px] @[680px]:border-b-0 @[680px]:border-r"
+        className="mac-scroll shrink-0 overflow-y-auto border-b border-[var(--glass-stroke)] p-4 @[680px]:w-[296px] @[680px]:border-b-0"
         style={{ background: "var(--win-sidebar)" }}
       >
         <div className="mb-3 flex items-center justify-between gap-2">

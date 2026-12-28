@@ -1,5 +1,6 @@
 "use client";
 
+import GlassSlider from "@/components/GlassSlider";
 import { WALLPAPERS, useSystem } from "@/lib/store";
 
 export default function SettingsApp() {
@@ -30,6 +31,10 @@ export default function SettingsApp() {
             <span className="text-[12.5px] capitalize">{mode}</span>
           </button>
         ))}
+      </div>
+
+      <div className="mb-8 rounded-xl border border-[var(--glass-stroke)] bg-[var(--fill-1)] px-3.5 py-3">
+        <GlassSlider />
       </div>
 
       <h2 className="mb-3 text-[20px] font-semibold tracking-[-0.02em]">Dock</h2>

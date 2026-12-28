@@ -47,7 +47,7 @@ Optional files:
 - `public/avatar.jpg` — a square photo, then set `avatar: "/avatar.jpg"` in `profile`.
   Left empty, About shows your initials.
 - `public/certificates/*` — the images `gallery.ts` points at.
-- `public/resume.pdf` — see **Producing the PDF** below.
+- `public/Saarukesh_K_Resume.pdf` — see **Producing the PDF** below.
 
 ## Writing a research note
 
@@ -83,15 +83,15 @@ so until that is in hand the framing is analysis rather than a call to act.
 
 ## Producing the PDF
 
-The download button currently hands over the `.docx`. Recruiters expect PDF:
+The download button hands over `public/Saarukesh_K_Resume.pdf`, which is made
+from the `/resume` page. After editing `profile.ts`, rebuild it with the site running:
 
-1. Open the **Résumé** window.
-2. Press **⌘P** → **Save as PDF**. The print stylesheet strips the desktop
-   chrome so only the paper prints.
-3. Save it to `public/resume.pdf` and set `resumeFile = "/resume.pdf"` in
-   `profile.ts`. The button label follows the file type automatically.
+```bash
+npm run dev          # in one terminal
+npm run resume:pdf   # in another; needs a headless Chrome
+```
 
-This keeps the PDF identical to what the site shows, so the two can't drift.
+`/resume` is also a direct link you can send to a recruiter.
 
 ## Shortcuts
 

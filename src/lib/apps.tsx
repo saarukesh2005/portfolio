@@ -69,6 +69,8 @@ export type AppDef = {
   icon: ReactNode;
   Component?: ComponentType<AppProps>;
   size: { w: number; h: number };
+  /** an edge-to-edge sidebar: its width, and the window width it appears from */
+  sidebar?: { w: number; from: number };
   /** pinned to the dock */
   dock: boolean;
   /** shown as an icon on the desktop */
@@ -95,6 +97,7 @@ const ALL_APPS: AppDef[] = [
     icon: <LuffyIcon />,
     Component: AboutApp,
     size: { w: 840, h: 560 },
+    sidebar: { w: 186, from: 600 },
     dock: true,
     desktop: false,
     keywords: ["about", "me", "bio", "finder", "profile", "skills", "experience", "education"],
@@ -148,6 +151,7 @@ const ALL_APPS: AppDef[] = [
     blurb: "Enter a company's figures, get twelve ratios read back in plain English.",
     icon: <AnalyserIcon />,
     Component: AnalyserApp,
+    sidebar: { w: 296, from: 680 },
     size: { w: 960, h: 640 },
     dock: false,
     desktop: true,
@@ -172,6 +176,7 @@ const ALL_APPS: AppDef[] = [
     blurb: "Plan a way out of multiple debts — which first, how long, and what a pay cut would do.",
     icon: <DebtIcon />,
     Component: DebtEscapeApp,
+    sidebar: { w: 320, from: 760 },
     size: { w: 980, h: 660 },
     dock: false,
     desktop: true,

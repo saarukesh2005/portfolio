@@ -6,6 +6,12 @@ import { useWindows } from "@/lib/store";
 
 type Opening = { title: string; who: string; detail: string; emoji: string };
 
+/** Read from the certifications list, so this cannot go stale on its own. */
+const studying = certifications
+  .filter((c) => c.status !== "Completed")
+  .map((c) => c.name)
+  .join(" and ");
+
 const OPENINGS: Opening[] = [
   {
     emoji: "💼",
@@ -19,7 +25,7 @@ const OPENINGS: Opening[] = [
     title: "Study partners",
     who: "CMA & NISM candidates",
     detail:
-      "I'm preparing for NISM Series XV and waiting on CMA Intermediate Group 1. If you're on the same stretch of the route, comparing notes beats doing it alone.",
+      `My current route: ${studying}. If you're on the same stretch, comparing notes beats doing it alone.`,
   },
   {
     emoji: "📈",

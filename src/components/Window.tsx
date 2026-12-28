@@ -8,6 +8,9 @@ import { useWindows, type WindowInstance, MENUBAR_H, DOCK_RESERVE } from "@/lib/
 const MIN_W = 360;
 const MIN_H = 240;
 
+/** Keep in step with --win-radius in globals.css. */
+const WIN_RADIUS = 16;
+
 /** Which edges a resize handle pulls. */
 const HANDLES = [
   { dir: "n",  cls: "top-0 left-3 right-3 h-1.5 cursor-ns-resize" },
@@ -28,6 +31,8 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
   const app = appById(win.appId);
   const [closing, setClosing] = useState(false);
   const [minimizing, setMinimizing] = useState(false);
+  /* the toolbar has no edge until something scrolls beneath it */
+  const [scrolled, setScrolled] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
 
   const isMobile = typeof window !== "undefined" && window.innerWidth < 760;
@@ -164,6 +169,10 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
   if (!app?.Component) return null;
   const Body = app.Component;
 
+  /* The sidebar runs edge to edge, right up under the traffic lights. It
+     folds away in a narrow window, and the strip above it goes with it. */
+  const sidebar = app.sidebar && win.w - 2 >= app.sidebar.from ? app.sidebar.w : 0;
+
   return (
     <motion.div
       ref={frame}
@@ -181,7 +190,7 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
         scaleY: minimizing ? 0.3 : 1,
         x: minimizing ? window.innerWidth / 2 - (win.x + win.w / 2) : 0,
         y: minimizing ? window.innerHeight - win.y - 30 : 0,
-        borderRadius: minimizing ? 48 : 12,
+        borderRadius: minimizing ? 48 : WIN_RADIUS,
       }}
       transition={
         minimizing
@@ -189,7 +198,7 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
           : { type: "spring", stiffness: 520, damping: 38, mass: 0.7 }
       }
       onPointerDown={() => focus(win.id)}
-      className={`window-surface absolute flex flex-col overflow-hidden rounded-xl ${
+      className={`window-surface absolute flex flex-col overflow-hidden rounded-[var(--win-radius)] ${
         active ? "window-shadow" : "window-shadow-inactive"
       }`}
       style={{
@@ -205,10 +214,16 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
       <div
         onPointerDown={startDrag}
         onDoubleClick={doZoom}
-        className={`group/bar relative flex h-[38px] shrink-0 items-center gap-2 border-b border-[var(--glass-stroke)] px-3 ${
+        className={`group/bar relative flex h-[44px] shrink-0 items-center border-b px-4 transition-colors ${
+          scrolled ? "border-[var(--glass-stroke)]" : "border-transparent"
+        } ${
           win.maximized || isMobile ? "" : "cursor-grab active:cursor-grabbing"
         }`}
-        style={{ background: "var(--win-chrome)" }}
+        style={{
+          background: sidebar
+            ? `linear-gradient(to right, var(--win-sidebar) ${sidebar}px, var(--win-chrome) ${sidebar}px)`
+            : "var(--win-chrome)",
+        }}
       >
         {/* traffic lights */}
         <div className="flex items-center gap-[13px] sm:gap-[7px]" data-no-drag>
@@ -218,16 +233,20 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
         </div>
 
         <span
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 truncate px-16 text-[13px] font-medium ${
+          className={`pointer-events-none truncate text-[14px] font-semibold ${sidebar ? "absolute" : "ml-5"} ${
             active ? "text-[var(--text-hi)]" : "text-lo"
           }`}
+          style={sidebar ? { left: sidebar + 20 } : undefined}
         >
           {app.name}
         </span>
       </div>
 
       {/* body */}
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+      <div
+        className="relative min-h-0 flex-1 overflow-hidden"
+        onScrollCapture={(e) => setScrolled((e.target as HTMLElement).scrollTop > 2)}
+      >
         <Body payload={win.payload} active={active} />
         {/* A pane that ends mid-button reads as a rendering fault rather than
             as "there is more below". One soft edge here covers every app. */}
@@ -243,7 +262,7 @@ export default function Window({ win, active }: { win: WindowInstance; active: b
       {snap && (
         <div
           aria-hidden
-          className="pointer-events-none fixed z-[7999] rounded-xl border-2 border-white/45 bg-white/12"
+          className="pointer-events-none fixed z-[7999] rounded-[var(--win-radius)] border-2 border-white/45 bg-white/12"
           style={
             snap === "full"
               ? { left: 0, top: MENUBAR_H, width: "100vw", height: `calc(100vh - ${MENUBAR_H + 52}px)` }
@@ -291,7 +310,7 @@ function TrafficLight({
        * full height of the title bar and past the dot on both sides — 12px is
        * nowhere near a usable touch target on a phone.
        */
-      className="relative grid h-[15px] w-[15px] place-items-center rounded-full text-[10px] font-bold leading-none transition-colors before:absolute before:-inset-x-[7px] before:-inset-y-3 before:content-[''] sm:h-[12px] sm:w-[12px] sm:text-[9px] sm:before:-inset-x-0.5 sm:before:-inset-y-1.5"
+      className="relative grid h-[15px] w-[15px] place-items-center rounded-full text-[10px] font-bold leading-none transition-colors before:absolute before:-inset-x-[7px] before:-inset-y-3 before:content-[''] sm:h-[13px] sm:w-[13px] sm:text-[9px] sm:before:-inset-x-0.5 sm:before:-inset-y-1.5"
       style={{
         background: active ? color : "var(--light-off)",
         boxShadow: `inset 0 0 0 .5px ${active ? ring : "transparent"}`,

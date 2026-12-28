@@ -6,11 +6,11 @@ import { profile, skills, certifications, experience, education, volunteering, l
 import { socialGlyphs, Glyph, MiniIcon } from "@/components/Icons";
 
 const SECTIONS = [
-  { id: "about", label: "About Me", glyph: MiniIcon.person },
-  { id: "skills", label: "Skills", glyph: MiniIcon.spark },
-  { id: "certifications", label: "Certifications", glyph: MiniIcon.badge },
-  { id: "experience", label: "Experience", glyph: MiniIcon.briefcase },
-  { id: "education", label: "Education", glyph: MiniIcon.cap },
+  { id: "about", label: "About Me", glyph: MiniIcon.person, tint: "text-[var(--info)]" },
+  { id: "skills", label: "Skills", glyph: MiniIcon.spark, tint: "text-[var(--good)]" },
+  { id: "certifications", label: "Certifications", glyph: MiniIcon.badge, tint: "text-[var(--warn)]" },
+  { id: "experience", label: "Experience", glyph: MiniIcon.briefcase, tint: "text-[var(--bad)]" },
+  { id: "education", label: "Education", glyph: MiniIcon.cap, tint: "text-[var(--note)]" },
 ] as const;
 
 type SectionId = (typeof SECTIONS)[number]["id"];
@@ -30,11 +30,11 @@ export default function AboutApp() {
           <button
             key={s.id}
             onClick={() => setSection(s.id)}
-            className={`flex items-center gap-2.5 rounded-md px-2.5 py-[6px] text-left text-[13px] transition-colors ${
+            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-left text-[13px] transition-colors ${
               section === s.id ? "bg-[var(--accent)] text-white" : "text-mid hover:bg-[var(--fill-2)]"
             }`}
           >
-            <span className="h-[15px] w-[15px] shrink-0 opacity-90">{s.glyph}</span>
+            <span className={`h-[15px] w-[15px] shrink-0 ${section === s.id ? "" : s.tint}`}>{s.glyph}</span>
             {s.label}
           </button>
         ))}

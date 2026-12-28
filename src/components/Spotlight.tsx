@@ -188,10 +188,10 @@ export default function Spotlight() {
             exit={{ scale: 0.96, y: -12 }}
             transition={{ type: "spring", stiffness: 480, damping: 34 }}
             onMouseDown={(e) => e.stopPropagation()}
-            className="w-full max-w-[620px] overflow-hidden rounded-2xl border border-[var(--glass-stroke)] shadow-2xl"
+            className="w-full max-w-[620px] overflow-hidden rounded-[26px] border border-[var(--glass-stroke)] shadow-2xl"
             style={{ background: "var(--glass-deep)", backdropFilter: "blur(44px) saturate(180%)", WebkitBackdropFilter: "blur(44px) saturate(180%)" }}
           >
-            <div className="flex items-center gap-3 px-4 py-3.5">
+            <div className="flex items-center gap-3 px-5 py-4">
               <span className="text-[var(--text-mid)]">{Glyph.search}</span>
               <input
                 ref={inputRef}

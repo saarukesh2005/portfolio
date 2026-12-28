@@ -88,7 +88,7 @@ export default function MissionControl() {
 
           {windows.length === 0 && (
             <p className="mt-12 text-center text-[13.5px] text-white/45">
-              Nothing open. Press <kbd className="font-mono">F4</kbd> for Launchpad, or{" "}
+              Nothing open. Press <kbd className="font-mono">F4</kbd> for Apps, or{" "}
               <kbd className="font-mono">⌘K</kbd> to search.
             </p>
           )}

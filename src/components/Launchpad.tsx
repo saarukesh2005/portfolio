@@ -6,6 +6,7 @@ import { APPS } from "@/lib/apps";
 import { useSystem, useWindows } from "@/lib/store";
 import { Glyph } from "@/components/Icons";
 
+/** The macOS 27 "Apps" view: one glass panel over the desktop. */
 export default function Launchpad() {
   const open = useSystem((s) => s.launchpad);
   const setOpen = useSystem((s) => s.setLaunchpad);
@@ -44,12 +45,7 @@ export default function Launchpad() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[9200] flex flex-col items-center pt-[72px]"
-          style={{
-            background: "rgba(12,14,20,.55)",
-            backdropFilter: "blur(42px) saturate(160%)",
-            WebkitBackdropFilter: "blur(42px) saturate(160%)",
-          }}
+          className="fixed inset-0 z-[9200] flex items-start justify-center bg-black/25 px-3 pb-[112px] pt-[44px] sm:items-center"
         >
           <motion.div
             initial={{ scale: 1.06, opacity: 0 }}
@@ -57,17 +53,20 @@ export default function Launchpad() {
             exit={{ scale: 1.06, opacity: 0 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-[860px] flex-col items-center px-6"
+            role="dialog"
+            aria-label="Apps"
+            className="liquid-glass mac-scroll flex max-h-full w-full max-w-[760px] flex-col items-center overflow-y-auto rounded-[30px] border border-[var(--glass-stroke)] p-5 sm:p-7"
+            style={{ background: "var(--glass-deep)" }}
           >
-            <div className="mb-9 flex w-[280px] items-center gap-2 rounded-lg border border-white/14 bg-white/12 px-3 py-1.5">
-              <span className="text-white/55">{Glyph.search}</span>
+            <div className="mb-7 flex w-full items-center gap-2.5 rounded-full bg-[var(--fill-2)] px-4 py-2.5">
+              <span className="text-[var(--text-mid)]">{Glyph.search}</span>
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 autoFocus={typeof window !== "undefined" && window.innerWidth >= 760}
-                placeholder="Search"
+                placeholder="Search apps"
                 aria-label="Search apps"
-                className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-white/40"
+                className="w-full bg-transparent text-[15px] text-[var(--text-hi)] outline-none placeholder:text-[var(--text-lo)]"
               />
             </div>
 
@@ -88,7 +87,7 @@ export default function Launchpad() {
                   <span className="h-[62px] w-[62px] transition-transform duration-150 group-hover:scale-[1.09]">
                     {app.icon}
                   </span>
-                  <span className="text-center text-[12px] leading-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,.7)]">
+                  <span className="text-center text-[12px] leading-tight text-[var(--text-hi)]">
                     {app.name}
                   </span>
                 </motion.button>
@@ -96,7 +95,7 @@ export default function Launchpad() {
             </div>
 
             {shown.length === 0 && (
-              <p className="mt-10 text-[13.5px] text-white/45">No apps match “{q}”.</p>
+              <p className="mt-10 text-[13.5px] text-[var(--text-mid)]">No apps match “{q}”.</p>
             )}
           </motion.div>
         </motion.div>

@@ -192,6 +192,12 @@ export type Wallpaper = {
 
 export const WALLPAPERS: Wallpaper[] = [
   {
+    id: "goldengate",
+    name: "Golden Gate",
+    dark: true,
+    css: "var(--wp-goldengate)",
+  },
+  {
     id: "sonoma",
     name: "Sonoma Night",
     dark: true,
@@ -264,6 +270,10 @@ type SystemStore = {
 
   appearance: Appearance;
   setAppearance: (v: Appearance) => void;
+
+  /** Liquid Glass slider: 0 ultra-clear … 1 fully tinted */
+  glass: number;
+  setGlass: (v: number) => void;
 
   wallpaperId: string;
   setWallpaper: (id: string) => void;
@@ -345,13 +355,28 @@ function initialDockLabels(): boolean {
   }
 }
 
+const DEFAULT_WALLPAPER = "goldengate";
+
+/** The midpoint of the Liquid Glass slider, which is where macOS 27 starts. */
+export const DEFAULT_GLASS = 0.5;
+
+function initialGlass(): number {
+  if (typeof localStorage === "undefined") return DEFAULT_GLASS;
+  try {
+    const saved = Number.parseFloat(localStorage.getItem("glass") ?? "");
+    return saved >= 0 && saved <= 1 ? saved : DEFAULT_GLASS;
+  } catch {
+    return DEFAULT_GLASS;
+  }
+}
+
 function initialWallpaper(): string {
-  if (typeof localStorage === "undefined") return "sonoma";
+  if (typeof localStorage === "undefined") return DEFAULT_WALLPAPER;
   try {
     const saved = localStorage.getItem("wallpaper");
-    return WALLPAPERS.some((w) => w.id === saved) ? (saved as string) : "sonoma";
+    return WALLPAPERS.some((w) => w.id === saved) ? (saved as string) : DEFAULT_WALLPAPER;
   } catch {
-    return "sonoma";
+    return DEFAULT_WALLPAPER;
   }
 }
 
@@ -375,8 +400,19 @@ export const useSystem = create<SystemStore>((set, get) => ({
        setting, but leave a wallpaper that already suits the mode alone. */
     const current = WALLPAPERS.find((w) => w.id === get().wallpaperId);
     if (current && current.dark !== (v === "dark")) {
-      get().setWallpaper(v === "dark" ? "sonoma" : "daybreak");
+      get().setWallpaper(v === "dark" ? DEFAULT_WALLPAPER : "daybreak");
     }
+  },
+
+  glass: initialGlass(),
+  setGlass: (v) => {
+    document.documentElement.style.setProperty("--glass", String(v));
+    try {
+      localStorage.setItem("glass", String(v));
+    } catch {
+      /* private browsing — the choice just won't survive a reload */
+    }
+    set({ glass: v });
   },
 
   wallpaperId: initialWallpaper(),

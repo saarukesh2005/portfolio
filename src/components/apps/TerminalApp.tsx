@@ -479,7 +479,7 @@ function Help() {
 
 function Neofetch() {
   const rows: [string, string][] = [
-    ["OS", "macOS (the browser kind)"],
+    ["OS", "macOS 27 style (the browser kind)"],
     ["Host", "Portfolio MacBook Pro"],
     ["Shell", "zsh (lovingly faked)"],
     ["Role", profile.role],

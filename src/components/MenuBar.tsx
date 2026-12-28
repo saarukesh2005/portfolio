@@ -24,7 +24,7 @@ export default function MenuBar() {
   const menus = app?.menus ?? [
     { label: "File", items: ["New Finder Window  ⌘N", "---", "Close  ⌘W"] },
     { label: "Edit", items: ["Copy  ⌘C", "Paste  ⌘V"] },
-    { label: "View", items: ["Launchpad  F4", "Mission Control  F3"] },
+    { label: "View", items: ["Apps  F4", "Mission Control  F3"] },
     { label: "Go", items: ["Desktop  ⇧⌘D", "Projects", "Résumé"] },
   ];
 
@@ -70,9 +70,11 @@ export default function MenuBar() {
   return (
     <div
       ref={barRef}
-      className="liquid-glass fixed inset-x-0 top-0 z-[9000] flex h-[28px] items-center gap-1 px-2.5 text-[13px] text-[var(--chrome-text)]"
+      className="fixed inset-x-0 top-0 z-[9000] flex h-[28px] items-center gap-1 px-2.5 text-[13px] text-[var(--chrome-text)]"
       style={{
         background: "var(--glass-bar)",
+        backdropFilter: "blur(18px) saturate(160%)",
+        WebkitBackdropFilter: "blur(18px) saturate(160%)",
       }}
     >
       {/*  menu */}
@@ -91,7 +93,7 @@ export default function MenuBar() {
           items={m.items}
           onPick={(item) => {
             setActiveMenu(null);
-            if (item.startsWith("Launchpad")) useSystem.getState().setLaunchpad(true);
+            if (item.startsWith("Apps")) useSystem.getState().setLaunchpad(true);
             else if (item.startsWith("Mission Control")) useSystem.getState().setMissionControl(true);
           }}
         />
@@ -102,14 +104,14 @@ export default function MenuBar() {
         <button
           data-control-centre-trigger
           onClick={() => setControlCentre(!useSystem.getState().controlCentre)}
-          className="opacity-85 transition-opacity hover:opacity-100"
+          className="-mx-2 grid h-[30px] w-[32px] place-items-center opacity-85 transition-opacity hover:opacity-100"
           aria-label="Control Centre"
         >
           {Glyph.control}
         </button>
         <span className="hidden opacity-85 sm:block">{Glyph.wifi}</span>
         <span className="hidden opacity-85 sm:block">{Glyph.battery}</span>
-        <button onClick={() => setSpotlight(true)} className="opacity-85 transition-opacity hover:opacity-100" aria-label="Spotlight search (⌘K)">
+        <button onClick={() => setSpotlight(true)} className="-mx-2 grid h-[30px] w-[32px] place-items-center opacity-85 transition-opacity hover:opacity-100" aria-label="Spotlight search (⌘K)">
           {Glyph.search}
         </button>
         <Clock />
@@ -147,7 +149,7 @@ function MenuRoot({
           setActiveMenu(open ? null : id);
         }}
         onMouseEnter={() => activeMenu && !open && setActiveMenu(id)}
-        className={`rounded px-2 py-[2px] transition-colors ${always ? "block" : "hidden sm:block"} ${open ? "bg-white/22" : "hover:bg-white/12"}`}
+        className={`rounded-full px-2.5 py-[2px] transition-colors ${always ? "block" : "hidden sm:block"} ${open ? "bg-white/22" : "hover:bg-white/12"}`}
       >
         {label}
       </button>
@@ -159,7 +161,7 @@ function MenuRoot({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.12 }}
-            className="liquid-glass absolute left-0 top-[26px] min-w-[216px] rounded-lg border border-white/12 p-1 shadow-2xl"
+            className="liquid-glass absolute left-0 top-[26px] min-w-[224px] rounded-[14px] border border-[var(--glass-stroke)] p-1.5 shadow-2xl"
             style={{ background: "var(--glass-panel)" }}
           >
             {items.map((it, i) =>
@@ -169,7 +171,7 @@ function MenuRoot({
                 <li key={i}>
                   <button
                     onClick={() => onPick(it)}
-                    className="flex w-full items-center justify-between gap-6 rounded px-2.5 py-[5px] text-left text-[13px] text-[var(--text-hi)] hover:bg-[var(--accent)] hover:text-white"
+                    className="flex w-full items-center justify-between gap-6 rounded-lg px-2.5 py-[5px] text-left text-[13px] text-[var(--text-hi)] hover:bg-[var(--accent)] hover:text-white"
                   >
                     {it.includes("  ") ? (
                       <>

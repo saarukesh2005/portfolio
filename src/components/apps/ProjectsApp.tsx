@@ -11,19 +11,20 @@ export default function ProjectsApp({ payload }: { payload?: unknown }) {
   const [filter, setFilter] = useState<string>("All");
 
   const selected = projects.find((p) => p.id === openId);
-  const allTags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
-  const shown = filter === "All" ? projects : projects.filter((p) => p.tags.includes(filter));
+  const categories = ["All", ...new Set(projects.map((p) => p.category))];
+  const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   if (selected) return <Detail project={selected} onBack={() => setOpenId(null)} />;
 
   return (
     <div className="@container mac-scroll h-full overflow-y-auto">
-      {allTags.length > 2 && (<div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-[var(--glass-stroke)] px-5 py-2.5"
+      {categories.length > 2 && (<div className="sticky top-0 z-10 flex gap-1.5 overflow-x-auto border-b border-[var(--glass-stroke)] px-5 py-2.5"
         style={{ background: "var(--win-bg)" }}>
-        {allTags.map((t) => (
+        {categories.map((t) => (
           <button
             key={t}
             onClick={() => setFilter(t)}
+            aria-pressed={filter === t}
             className={`whitespace-nowrap rounded-full px-3 py-[5px] text-[12px] transition-colors ${
               filter === t ? "bg-[var(--accent)] text-white" : "bg-[var(--fill-2)] text-mid hover:bg-[var(--fill-3)]"
             }`}
@@ -59,7 +60,7 @@ export default function ProjectsApp({ payload }: { payload?: unknown }) {
         ))}
       </div>
 
-      {shown.length === 0 && <p className="p-10 text-center text-[13px] text-lo">No projects tagged “{filter}”.</p>}
+      {shown.length === 0 && <p className="p-10 text-center text-[13px] text-lo">No projects in “{filter}”.</p>}
     </div>
   );
 }

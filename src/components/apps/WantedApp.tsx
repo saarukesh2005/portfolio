@@ -18,8 +18,6 @@ export default function WantedApp() {
     ...skills.filter((s) => s.group === "Finance").map((s) => s.name),
   ].slice(0, 5);
 
-  const initials = profile.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
-
   return (
     <div className="mac-scroll h-full overflow-y-auto bg-[#2a211a] p-5">
       <div
@@ -59,9 +57,6 @@ export default function WantedApp() {
             <div className="flex flex-col items-center gap-2">
               <span className="h-[84px] w-[84px]">
                 <LuffyIcon />
-              </span>
-              <span className="font-mono text-[11px] tracking-wide text-[#6b4f2a]">
-                {profile.avatar ? "portrait unavailable" : `add public/avatar.jpg — showing ${initials}`}
               </span>
             </div>
           )}

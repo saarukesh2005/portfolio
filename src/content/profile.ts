@@ -103,8 +103,12 @@ export const certifications: Certification[] = [
   },
 ];
 
+export type ProjectCategory = "Finance" | "Apps" | "Web";
+
 export type Project = {
   id: string;
+  /** drives the filter at the top of the Projects window */
+  category: ProjectCategory;
   name: string;
   blurb: string;
   description: string[];
@@ -123,6 +127,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "bdl-financial-analysis",
+    category: "Finance",
     name: "Financial Performance Analysis — Bharat Dynamics Ltd.",
     blurb: "Five-year ratio and trend analysis of a listed defence-sector PSU.",
     description: [
@@ -138,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     id: "imtb",
+    category: "Finance",
     name: "IMTB — Indian Merged Trading Bot",
     blurb: "An algorithmic trading platform for NSE/BSE, built correctness-first on paper trading.",
     description: [
@@ -155,6 +161,7 @@ export const projects: Project[] = [
   },
   {
     id: "linkedin-agent",
+    category: "Finance",
     name: "LinkedIn Agent",
     blurb: "A publishing agent for finance content, with a SEBI-aware compliance verifier.",
     description: [
@@ -171,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: "saul-signal",
+    category: "Finance",
     name: "Signal Engine",
     blurb: "A content engine that turns the day's financial news into teachable Instagram carousels.",
     description: [
@@ -187,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     id: "monk-mode",
+    category: "Apps",
     name: "MONK MODE",
     blurb: "A focus timer, distraction blocker and planner for macOS, Windows and Android — all offline.",
     description: [
@@ -203,12 +212,13 @@ export const projects: Project[] = [
   },
   {
     id: "mand",
+    category: "Apps",
     name: "M'AND",
     blurb: "Links an Android phone and a Mac over your own Wi-Fi — no cloud, no accounts.",
     description: [
       "Files, clipboard, notifications, calls and Tap to Send between Android and macOS, carried entirely over the local network. Swift on the Mac, Kotlin on the phone.",
       "Security is the point rather than a feature: devices speak mutual TLS 1.3 with pinned certificates, so each end proves who it is and nothing is trusted merely for being on the same Wi-Fi. Pairing is a QR scan, and the Mac keeps its key in the Keychain.",
-      "Nothing leaves the network — no relay server, no account, no subscription. Released as v0.6.0 for Android 14+ and Apple Silicon Macs on macOS 14+.",
+      "Nothing leaves the network — no relay server, no account, no subscription. Released as v0.7.0, which adds replying to phone notifications from the Mac, for Android 14+ and Apple Silicon Macs on macOS 14+.",
     ],
     tags: ["Swift", "Kotlin", "mTLS 1.3", "Local-first", "macOS", "Android"],
     year: "2026",
@@ -218,12 +228,13 @@ export const projects: Project[] = [
   },
   {
     id: "closed-lid-mode",
+    category: "Apps",
     name: "Closed-Lid Mode",
     blurb: "A macOS menu bar switch for running an external monitor with the lid shut, on battery.",
     description: [
       "Apple only allows clamshell mode when the Mac is plugged in; on battery, closing the lid sleeps the machine and the external display goes dark. There is no setting for it anywhere in System Settings.",
       "macOS does have a hidden power setting that lifts the restriction, but it is undocumented, system-wide and survives reboots — leave it on by accident and your Mac quietly stops sleeping at all. This app makes that state permanently visible in the menu bar and one click away, which is the whole design.",
-      "Small and deliberately so: a few hundred lines of Swift, MIT licensed, built in CI, released as v1.0.0 with a signed-by-hand install path documented for the Gatekeeper warning.",
+      "Small and deliberately so: one menu bar app in Swift, MIT licensed, built in CI, now at v1.2.2 with a signed-by-hand install path documented for the Gatekeeper warning.",
     ],
     tags: ["Swift", "macOS", "Menu bar", "pmset", "Open source"],
     year: "2026",
@@ -232,11 +243,45 @@ export const projects: Project[] = [
     repo: "https://github.com/saarukesh2005/closed-lid-mode",
   },
   {
-    id: "portfolio",
-    name: "This Portfolio",
-    blurb: "The macOS desktop you are using right now — window manager, dock, Spotlight and all.",
+    id: "seren-website",
+    category: "Web",
+    name: "SEREN Entremets — Store Website",
+    blurb: "An animated bilingual storefront, order system and billing counter for a dessert store.",
     description: [
-      "A desktop environment in the browser rather than a scrolling page: real windows that focus, minimise, zoom and reflow when the viewport changes, a magnifying dock, Spotlight search, Mission Control, Launchpad and a working terminal.",
+      "The customer site for SEREN, a dessert and patisserie store: an animated menu that switches between English and Tamil, a daily menu that moves on by itself at midnight, and a lightweight phone menu for the shop's QR codes and NFC tags.",
+      "Behind it sits an order system on Cloudflare Workers covering dine-in, pickup and delivery orders, UPI payment confirmation, GST bills and an owner dashboard.",
+      "SEREN Counter is the matching shop-counter billing program, released for Windows and Mac.",
+    ],
+    tags: ["JavaScript", "Cloudflare Workers", "UPI", "GST Billing", "Electron"],
+    year: "2026",
+    accent: "from-pink-400 to-rose-600",
+    emoji: "🍰",
+    live: "https://saarukesh2005.github.io/seren-website/",
+    repo: "https://github.com/saarukesh2005/seren-website",
+  },
+  {
+    id: "novx2",
+    category: "Apps",
+    name: "NOVX2",
+    blurb: "A free, console-style launcher for PlayStation 2 emulators on Mac and Windows.",
+    description: [
+      "A controller-friendly home screen for PCSX2 and ARMSX2. It does not emulate anything itself: a three-step setup finds the emulator, your games and your controller, then NOVX2 starts the real emulator for you.",
+      "It reads each disc's ID, fetches box art, applies per-game picture settings and patches, and tracks play time. The emulator itself is never modified — each game gets its own small settings file instead.",
+      "Open source and unaffiliated with Sony or the emulator teams. It ships no BIOS and no games; you use your own.",
+    ],
+    tags: ["Python", "JavaScript", "macOS", "Windows", "Open source"],
+    year: "2026",
+    accent: "from-blue-500 to-indigo-800",
+    emoji: "🎮",
+    repo: "https://github.com/saarukesh2005/novx2",
+  },
+  {
+    id: "portfolio",
+    category: "Web",
+    name: "This Portfolio",
+    blurb: "A macOS-style desktop in the browser — window manager, dock, Spotlight and working finance tools.",
+    description: [
+      "A desktop environment in the browser rather than a scrolling page: real windows that focus, minimise, zoom and reflow when the viewport changes, a magnifying dock, Spotlight search, Mission Control and a working terminal, styled after macOS 27 with its own Liquid Glass slider.",
       "The finance apps are the reason it exists. The Ratio Analyser reads a balance sheet out of a PDF and computes the ratios; Debt Escape models repayment strategies against Indian tax relief; the Finance Toolkit covers IRR, XIRR, amortisation and the rest. Those are tested against reference values rather than eyeballed.",
       "Built with Next.js, React and Zustand, with the content kept in one file so nothing about me is scattered through the components.",
     ],
@@ -370,8 +415,11 @@ export const timeline: Milestone[] = [
   },
 ];
 
-/** What the Résumé window's download button hands over. */
-export const resumeFile = "/Saarukesh_K_Resume.docx";
+/**
+ * What the Résumé window's download button hands over. Generated from the
+ * /resume page by `npm run resume:pdf` — rerun it after editing this file.
+ */
+export const resumeFile = "/Saarukesh_K_Resume.pdf";
 
 /**
  * The track the Dynamic Island pretends to be playing. It is a visual only —

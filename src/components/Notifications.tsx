@@ -19,7 +19,7 @@ export default function Notifications() {
             exit={{ opacity: 0, x: 60, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
             onClick={() => dismiss(t.id)}
-            className="liquid-glass pointer-events-auto flex w-full items-start gap-3 rounded-2xl border border-[var(--glass-stroke)] p-3 text-left shadow-2xl"
+            className="liquid-glass pointer-events-auto flex w-full items-start gap-3 rounded-[22px] border border-[var(--glass-stroke)] p-3 text-left shadow-2xl"
             style={{ background: "var(--glass-panel)" }}
           >
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--fill-2)] text-[17px]">{t.emoji ?? "🔔"}</span>

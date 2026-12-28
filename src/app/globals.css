@@ -16,7 +16,11 @@
   /* window bodies are opaque, exactly like the real thing — translucency is
      for the menu bar, dock, Spotlight and notifications */
   --win-bg: #1d1f26;
-  --win-chrome: #2a2d35;
+  /* macOS 27 toolbars share the window's own surface; a hairline appears
+     only once content scrolls underneath */
+  --win-chrome: #1d1f26;
+  /* one corner radius for every window, as in macOS 27 */
+  --win-radius: 16px;
   --win-sidebar: #23262e;
   --text-hi: rgba(255, 255, 255, 0.94);
   /* these three clear WCAG AA (4.5:1) on every window surface; see the note
@@ -36,10 +40,10 @@
 :root[data-appearance="light"] {
   --glass-stroke: rgba(0, 0, 0, 0.12);
   --win-bg: #f7f8fb;
-  --win-chrome: #e8eaf0;
+  --win-chrome: #f7f8fb;
   --win-sidebar: #eef0f5;
   --text-hi: rgba(16, 18, 24, 0.94);
-  /* Worst case is --win-chrome. At these alphas: hi 13.7:1, mid 7.8:1,
+  /* Measured against a #e8eaf0 surface, darker than any used now. At these alphas: hi 13.7:1, mid 7.8:1,
      lo 4.6:1 — all clear AA for body text, and the tiers stay ~1.7x apart
      so the hierarchy still reads. --text-lo is used ~90 times at 10.5-12.5px,
      which never counts as "large text", so 4.5:1 is the bar it has to meet. */
@@ -67,9 +71,12 @@
   --wp-abyss: radial-gradient(110% 85% at 25% 12%, #1d4e89 0%, transparent 55%), radial-gradient(120% 90% at 82% 78%, #0e8f8f 0%, transparent 52%), linear-gradient(175deg, #04121f 0%, #061a26 55%, #020a12 100%);
   --wp-ember: radial-gradient(100% 80% at 72% 16%, #ff5e3a 0%, transparent 52%), radial-gradient(120% 95% at 18% 84%, #8a1538 0%, transparent 58%), linear-gradient(165deg, #2b0a12 0%, #17060e 60%, #0a0406 100%);
   --wp-sakura: radial-gradient(100% 80% at 22% 14%, #ffd4e3 0%, transparent 55%), radial-gradient(110% 90% at 84% 26%, #e5d4ff 0%, transparent 52%), linear-gradient(170deg, #fff2f6 0%, #f3e6ff 60%, #e6ecff 100%);
-  --wallpaper: var(--wp-sonoma);
+  /* our own drawing in the spirit of the macOS 27 default, not Apple's file */
+  --wp-goldengate: url("/wallpapers/goldengate.svg");
+  --wallpaper: var(--wp-goldengate);
 }
 
+:root[data-wallpaper="goldengate"] { --wallpaper: var(--wp-goldengate); }
 :root[data-wallpaper="sonoma"] { --wallpaper: var(--wp-sonoma); }
 :root[data-wallpaper="ventura"] { --wallpaper: var(--wp-ventura); }
 :root[data-wallpaper="monterey"] { --wallpaper: var(--wp-monterey); }
@@ -117,15 +124,20 @@
    glass second. Surfaces keep their own drop shadows; this only supplies
    the material. */
 :root {
-  --glass-bar: rgba(10, 11, 16, 0.46);
-  --glass-panel: rgba(42, 44, 52, 0.92);
-  --glass-deep: rgba(38, 40, 48, 0.9);
+  /* The Liquid Glass slider: 0 is ultra-clear, 1 fully tinted, and the
+     midpoint is the default. Set inline on <html> by the store. Panels that
+     hold body text never drop below 0.76, so every setting stays readable. */
+  --glass: 0.5;
+  --glass-bar: rgba(10, 11, 16, calc(0.08 + 0.52 * var(--glass)));
+  --glass-dock: rgba(30, 32, 42, calc(0.14 + 0.62 * var(--glass)));
+  --glass-panel: rgba(42, 44, 52, calc(0.76 + 0.22 * var(--glass)));
+  --glass-deep: rgba(38, 40, 48, calc(0.76 + 0.22 * var(--glass)));
   --glass-blur: 30px;
 }
 
 :root[data-appearance="light"] {
-  --glass-panel: rgba(250, 251, 253, 0.93);
-  --glass-deep: rgba(248, 249, 252, 0.92);
+  --glass-panel: rgba(250, 251, 253, calc(0.8 + 0.18 * var(--glass)));
+  --glass-deep: rgba(248, 249, 252, calc(0.8 + 0.18 * var(--glass)));
 }
 
 /* ── desktop chrome ─────────────────────────────────────────────────────
@@ -144,15 +156,18 @@
 :root[data-wallpaper="daybreak"],
 :root[data-wallpaper="mint"],
 :root[data-wallpaper="sakura"] {
-  --glass-bar: rgba(255, 255, 255, 0.58);
+  --glass-bar: rgba(255, 255, 255, calc(0.2 + 0.6 * var(--glass)));
+  --glass-dock: rgba(255, 255, 255, calc(0.24 + 0.6 * var(--glass)));
   --chrome-text: rgba(16, 18, 24, 0.94);
   --chrome-dim: rgba(16, 18, 24, 0.66);
   --chrome-shadow: 0 1px 3px rgba(255, 255, 255, 0.75);
 }
 
 .liquid-glass {
-  backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  /* prefixed line first: the CSS compiler keeps only the last of the pair,
+     and with the order reversed it dropped the blur everywhere but Safari */
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(185%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 1px 0 0 rgba(0, 0, 0, 0.16),
@@ -166,12 +181,6 @@
     inset 1px 0 0 rgba(0, 0, 0, 0.06),
     inset -1px 0 0 rgba(0, 0, 0, 0.06),
     inset 0 -1px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* Concentric corners: a sidebar inside a 12px window reads wrong with
-   square corners, which is the other thing Golden Gate changed. */
-.glass-sidebar {
-  border-radius: 10px;
 }
 
 /* ── keyboard focus ───────────────────────────────────────────────────
@@ -244,11 +253,11 @@ body {
 }
 
 .window-shadow {
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 28px 70px -12px rgba(0, 0, 0, 0.62),
-    0 10px 24px -8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 34px 90px -10px rgba(0, 0, 0, 0.72),
+    0 12px 30px -8px rgba(0, 0, 0, 0.5);
 }
 .window-shadow-inactive {
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 0 14px 38px -14px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 0 8px 22px -12px rgba(0, 0, 0, 0.42);
 }
 
 .text-mid {

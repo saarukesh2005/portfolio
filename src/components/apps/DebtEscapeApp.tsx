@@ -97,7 +97,7 @@ export default function DebtEscapeApp() {
     <div className="@container h-full">
       <div className="flex h-full flex-col @[760px]:flex-row">
         {/* inputs */}
-        <div className="mac-scroll shrink-0 overflow-y-auto border-b border-[var(--glass-stroke)] p-4 @[760px]:w-[320px] @[760px]:border-b-0 @[760px]:border-r"
+        <div className="mac-scroll shrink-0 overflow-y-auto border-b border-[var(--glass-stroke)] p-4 @[760px]:w-[320px] @[760px]:border-b-0"
           style={{ background: "var(--win-sidebar)" }}>
           <h2 className="mb-2.5 text-[13px] font-semibold">Your situation</h2>
           <div className="space-y-1.5">
