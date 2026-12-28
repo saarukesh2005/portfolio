@@ -211,7 +211,7 @@ function CertificationsSection() {
                 className={`rounded-md px-2 py-[2px] text-[11.5px] ${
                   c.status === "Completed"
                     ? "bg-emerald-500/18 text-[var(--good)]"
-                    : c.status === "In progress"
+                    : c.status === "Pursuing"
                       ? "bg-sky-500/18 text-[var(--info)]"
                       : "bg-amber-500/18 text-[var(--warn)]"
                 }`}

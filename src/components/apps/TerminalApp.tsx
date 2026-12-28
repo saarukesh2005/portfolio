@@ -117,7 +117,7 @@ export default function TerminalApp() {
               <p key={c.name}>
                 <span className={C.y}>{c.name}</span>
                 <span className={C.d}> — {c.issuer}{c.period ? ` · ${c.period}` : ""} · </span>
-                <span className={c.status === "Completed" ? C.g : c.status === "In progress" ? C.b : C.y}>{c.status}</span>
+                <span className={c.status === "Completed" ? C.g : c.status === "Pursuing" ? C.b : C.y}>{c.status}</span>
               </p>
             ))}
           </div>

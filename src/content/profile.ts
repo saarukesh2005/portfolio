@@ -11,7 +11,7 @@
 
 export const profile = {
   name: "Saarukesh K",
-  role: "B.Com (Corporate Secretaryship) · CMA Intermediate",
+  role: "B.Com (Corporate Secretaryship) · CMA Intermediate student",
   tagline:
     "Finance graduate heading into financial services — financial statement analysis, ratio analysis and equity research.",
   location: "Chennai, India",
@@ -31,7 +31,7 @@ export const profile = {
 
   bio: [
     "I'm a B.Com (Corporate Secretaryship) graduate from D. G. Vaishnav College, Chennai, looking to start a long-term career in financial services.",
-    "I completed the CMA Foundation (ICMAI) in December 2022, clearing all four papers with 264/400. I appeared for CMA Intermediate Group 1 in June 2026 and am waiting on the result, and I'm currently preparing for the NISM Series XV (Research Analyst) certification.",
+    "I completed the CMA Foundation (ICMAI) in December 2022, clearing all four papers with 264/400. I'm now pursuing CMA Intermediate, and I plan to take the NISM Series XV (Research Analyst) certification.",
     "My hands-on experience so far comes from my final-year research project — five years of Bharat Dynamics Limited's audited annual reports, worked through ratio by ratio — and a month of institutional training at a practising CA firm.",
   ],
 
@@ -69,7 +69,7 @@ export type Certification = {
   name: string;
   issuer: string;
   period: string;
-  status: "Completed" | "Result awaited" | "In progress";
+  status: "Completed" | "Pursuing" | "Planned";
   detail?: string;
 };
 
@@ -82,18 +82,16 @@ export const certifications: Certification[] = [
     detail: "264/400 (66%) — all four papers cleared.",
   },
   {
-    name: "CMA Intermediate — Group 1",
+    name: "CMA Intermediate",
     issuer: "ICMAI",
-    period: "Jun 2026",
-    status: "Result awaited",
-    detail: "Papers appeared.",
+    period: "",
+    status: "Pursuing",
   },
   {
     name: "NISM Series XV — Research Analyst",
     issuer: "SEBI",
-    period: "2026",
-    status: "In progress",
-    detail: "Currently preparing.",
+    period: "",
+    status: "Planned",
   },
   {
     name: "Financial Markets, Banking & Finance",
@@ -352,7 +350,7 @@ export type Milestone = {
   title: string;
   detail: string;
   kind: "education" | "certification" | "work" | "project";
-  status?: "done" | "awaiting" | "active";
+  status?: "done" | "active";
 };
 
 /** Drives the Calendar app. Ordered automatically by `at`. */
@@ -399,17 +397,9 @@ export const timeline: Milestone[] = [
   },
   {
     at: "2026-06",
-    label: "Jun 2026",
-    title: "CMA Intermediate — Group 1",
-    detail: "ICMAI · papers appeared, result awaited",
-    kind: "certification",
-    status: "awaiting",
-  },
-  {
-    at: "2026-10",
     label: "2026",
-    title: "NISM Series XV — Research Analyst",
-    detail: "SEBI certification · currently preparing",
+    title: "CMA Intermediate",
+    detail: "ICMAI",
     kind: "certification",
     status: "active",
   },

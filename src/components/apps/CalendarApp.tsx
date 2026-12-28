@@ -59,13 +59,9 @@ export default function CalendarApp() {
                     <span className="font-mono text-[11.5px] text-lo">{m.label}</span>
                   </div>
                   <p className="mt-0.5 text-[13px] leading-relaxed text-mid">{m.detail}</p>
-                  {m.status && m.status !== "done" && (
-                    <span
-                      className={`mt-1.5 inline-block rounded-md px-2 py-[2px] text-[11.5px] ${
-                        m.status === "active" ? "bg-sky-500/18 text-[var(--info)]" : "bg-amber-500/18 text-[var(--warn)]"
-                      }`}
-                    >
-                      {m.status === "active" ? "In progress" : "Result awaited"}
+                  {m.status === "active" && (
+                    <span className="mt-1.5 inline-block rounded-md bg-sky-500/18 px-2 py-[2px] text-[11.5px] text-[var(--info)]">
+                      Pursuing
                     </span>
                   )}
                 </li>
